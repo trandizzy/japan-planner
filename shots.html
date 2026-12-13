@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<title>Shot list · Japan</title>
+<style>
+:root{--paper:#f7f5f0;--card:#fff;--ink:#1d1d1b;--muted:#77756e;--line:#e6e3dc;--accent:#c8553d;--done:#2f6b4f;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+header{position:sticky;top:0;z-index:5;background:#f7f5f0ee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:auto}
+h1{margin:0;font-size:20px;letter-spacing:-.02em}
+.status{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:#ebe8e1;border-radius:10px;padding:3px}
+.tabs button{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0001}
+.days{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;max-width:720px;margin:auto;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;min-width:62px;padding:7px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:center;line-height:1.15}
+.day b{display:block;font-size:17px}
+.day small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.day i{display:block;height:3px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.day i span{display:block;height:100%;background:var(--done)}
+.day.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.day.on small{color:#bbb}
+.day.today{border-color:var(--accent)}
+main{max-width:720px;margin:auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h2{font-size:28px;letter-spacing:-.03em;margin:4px 0 6px;line-height:1.1}
+.light{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.light span{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+.progress{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:18px}
+.bar{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--done);transition:width .3s}
+section.stop{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.stophead{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;text-align:left}
+.stophead .ico{font-size:20px;width:26px;text-align:center}
+.stophead .name{flex:1;min-width:0}
+.stophead .name b{display:block;font-size:16px;overflow-wrap:anywhere}
+.stophead .name small{color:var(--muted);font-size:12px}
+.count{font-size:12px;font-weight:700;color:var(--muted);background:#f2f0ea;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.count.full{background:#e3efe8;color:var(--done)}
+.chev{color:var(--muted);transition:transform .2s}
+section.stop.closed .chev{transform:rotate(-90deg)}
+section.stop.closed .shots{display:none}
+.shots{border-top:1px solid var(--line)}
+.shot{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid #f0eee8}
+.shot:last-child{border-bottom:0}
+.check{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #cfccc4;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.check svg{opacity:0;width:14px;height:14px}
+.shot.got .check{background:var(--done);border-color:var(--done)}
+.shot.got .check svg{opacity:1}
+.shot.got .body b{color:var(--muted);text-decoration:line-through}
+.body{flex:1;min-width:0;text-align:left}
+.body b{display:block;font-weight:600}
+.body p{margin:2px 0 6px;color:#57554f;font-size:13.5px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:#f2f0ea;color:#57554f}
+.tag.lens{background:#fbeae5;color:#9c3d29}
+.remove{flex:none;color:#b5b2aa;font-size:20px;line-height:1;padding:2px 4px}
+.add{display:flex;gap:8px;padding:10px 16px 14px}
+.add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#faf9f6}
+.add button{border-radius:10px;padding:9px 14px;background:var(--ink);color:#fff;font-weight:600}
+.empty{background:#fff;border:1px dashed #d8d5cc;border-radius:16px;padding:18px;color:var(--muted);margin-bottom:12px}
+.hidden-note{font-size:12px;color:var(--muted);padding:0 16px 12px}
+.hidden-note button{text-decoration:underline;color:var(--muted)}
+.guide h3{font-size:17px;margin:24px 0 8px}
+.guide .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.guide table{width:100%;border-collapse:collapse;font-size:13.5px}
+.guide td{padding:7px 0;border-bottom:1px solid #f0eee8;vertical-align:top}
+.guide td:first-child{font-weight:600;width:38%;padding-right:10px}
+.guide tr:last-child td{border-bottom:0}
+.guide ul{margin:0;padding-left:18px}
+.guide li{margin:4px 0}
+.connect{max-width:420px;margin:12vh auto 0;padding:0 20px}
+.connect input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0 10px;background:#fff}
+.connect button{width:100%;padding:12px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600}
+.err{color:var(--accent);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const SUPABASE_URL = 'https://rzxsmdriahcaufaemxhq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_MffvzlzJoKhMVTMKpayPQw_esaEjCjC';
+const PLANNER_SYNC_KEY = 'japan-planner-sync-v1'; // the planner's saved connection, read-only here
+const OWN_SECRET_KEY = 'japan-shots-secret';
+const STATE_KEY = 'japan-shots-v1';
+const CACHE_KEY = 'japan-shots-itinerary-cache';
+
+// ---------- Kit presets ----------
+const PRESETS = {
+  cine:  '24p · 1/50 · VND',
+  slow:  '120p slow-mo · 1/250',
+  blur:  'Tripod · 1/8s · VND max',
+  night: '24p · 1/50 · no ND',
+  lapse: 'Tripod · Timelapse'
+};
+
+// ---------- Shot library: [title, how, preset, lens] ----------
+const S = (t, how, p, lens) => ({ t, how, p, lens });
+const LIB = {
+  temple: [
+    S('Gate walk-through', 'Walk slowly through the torii or gate in Follow mode. Start in shadow, end on the main hall.', 'cine', '1x'),
+    S('Pagoda over rooftops', 'Step well back and use 3x so the pagoda stacks on the rooftops. Best in golden hour.', 'cine', '3x'),
+    S('Incense smoke', 'Backlit smoke at the censer, fill the frame.', 'slow', '3x'),
+    S('Lantern or charm detail', 'Tight on a lantern, omamori or ema boards, hall soft behind.', 'cine', '3x'),
+    S('You two on the steps', 'From behind and below, slow tilt up from your steps to the roofline.', 'cine', '1x'),
+    S('Foreground frame', 'Shoot past leaves, a lantern or a pillar edge so the hall sits deep in the frame.', 'cine', '1x')
+  ],
+  garden: [
+    S('Pond reflection', 'Gimbal low over still water, hold still and let ripples move.', 'cine', '1x'),
+    S('Parallax slide', 'Walk sideways past a branch or stone lantern. The foreground passing sells depth.', 'cine', '1x'),
+    S('Water detail', 'Spout, stream or koi, tight on 3x.', 'slow', '3x'),
+    S('Silky water', 'Tripod on a stream or small fall. The long shutter turns water to silk.', 'blur', '1x'),
+    S('Small in a big frame', 'Wide and locked off. Your partner walks across the path and out of frame.', 'cine', '1x')
+  ],
+  street: [
+    S('Walk-and-follow', 'Follow your partner from behind at hip height in Follow mode, matching pace.', 'cine', '1x'),
+    S('Crowd blur', 'Tripod or clamp on a railing. People streak past while the street stays sharp.', 'blur', '1x'),
+    S('Street compression', 'Use 3x down a long street so signs, lanterns and wires stack together.', 'cine', '3x'),
+    S('Passing car or train', 'Pan with a passing taxi or train at a slow shutter for streaky motion.', 'blur', '1x'),
+    S('Signs at blue hour', 'Just after sunset, when signs glow and the sky still has colour.', 'night', '1x'),
+    S('Small details', 'Vending machine, bike, noren curtain, manhole. These stitch the reel together.', 'cine', '3x'),
+    S('Hyperlapse walk', 'Hyperlapse mode, walk 50 steps toward a landmark.', 'lapse', '1x')
+  ],
+  market: [
+    S('Steam and sizzle', 'Grill or steamer, backlit if you can, tight on 3x.', 'slow', '3x'),
+    S('Vendor hands', 'Hands slicing, wrapping or plating. Ask first with a smile.', 'cine', '3x'),
+    S('Top-down bite', 'Tilt the gimbal straight down over the food.', 'cine', '1x'),
+    S('First bite reaction', 'Your partner side-on, first bite in slow motion.', 'slow', '1x'),
+    S('Aisle push-in', 'Low, slow push through the busy aisle.', 'cine', '1x')
+  ],
+  food: [
+    S('Top-down table', 'Gimbal pointing straight down over the spread.', 'cine', '1x'),
+    S('Cooking close-up', 'The pan, the grill or the counter, tight on 3x.', 'slow', '3x'),
+    S('Cheers or first bite', 'Glasses touching or the first bite, side-on.', 'slow', '1x'),
+    S('Entrance at night', 'Noren, lantern or sign glowing outside.', 'night', '3x')
+  ],
+  view: [
+    S('Day-to-night timelapse', 'Tripod at the glass 30 minutes before sunset, run 40 minutes.', 'lapse', '1x'),
+    S('Couple silhouette', 'You two against the skyline at sunset. Expose for the sky.', 'cine', '1x'),
+    S('City compression', 'Pick out one tower, train line or street on 3x.', 'cine', '3x'),
+    S('Glass-hug pan', 'Press the camera flat to the glass to kill reflections, then pan slowly.', 'cine', '1x'),
+    S('Tilt-up from the street', 'Start at street level, slow tilt up to the top.', 'cine', '1x')
+  ],
+  castle: [
+    S('Low-angle reveal', 'Start on the stone wall, tilt up slowly to the keep.', 'cine', '1x'),
+    S('Framed through a gate', 'Use the gate or a tree to frame the keep.', 'cine', '1x'),
+    S('Compressed keep', 'From far across the moat or grounds, 3x.', 'cine', '3x'),
+    S('Looking up together', 'Over your shoulders, the castle behind you.', 'cine', '1x'),
+    S('Stone wall slide', 'Slow sideways slide along the stone texture on 3x.', 'cine', '3x')
+  ],
+  park: [
+    S('Entrance reveal', 'Walk through the gate, start on the ground, tilt up to the icon.', 'cine', '1x'),
+    S('Partner reaction', 'Their face at the first big moment.', 'slow', '1x'),
+    S('Night lights', 'Castle, parade or show lights after dark.', 'night', '1x'),
+    S('Snack and merch details', 'Popcorn bucket, ears, wand, tickets.', 'cine', '3x'),
+    S('Crowd blur at the icon', 'Clamp or tripod where allowed, slow shutter.', 'blur', '1x')
+  ],
+  ski: [
+    S('Follow your partner', 'Ski behind them in Follow mode, gimbal low.', 'cine', '1x'),
+    S('Lift ride view', 'Mountain and slope from the chairlift. Strap the camera to your wrist.', 'cine', '1x'),
+    S('Falling snow', 'Snowflakes against dark trees.', 'slow', '3x'),
+    S('Snow spray', 'A turn or a stop throwing snow toward the lens.', 'slow', '1x'),
+    S('Mountain wide', 'Bright snow: strong ND and +0.7 exposure to keep it white.', 'cine', '1x'),
+    S('Gear details', 'Boots clicking in, gloves, goggles.', 'cine', '3x')
+  ],
+  monkey: [
+    S('Monkey in the steam', 'From the path edge on 3x. Keep distance, never stare or feed.', 'cine', '3x'),
+    S('Steam drifting', 'Steam over the pool against the dark forest.', 'slow', '1x'),
+    S('Snow on fur', 'Tight detail of snow on a monkey’s face or coat.', 'cine', '3x'),
+    S('Forest trail walk', 'The snowy trail in, following from behind.', 'cine', '1x')
+  ],
+  onsen: [
+    S('Onsen town at blue hour', 'Lanterns and steam in the street just after sunset.', 'night', '1x'),
+    S('Yukata and geta details', 'Feet on wooden floors, tied sash, slippers lined up.', 'cine', '3x'),
+    S('Steam over water', 'Empty or private bath only. Never film in a shared bath.', 'cine', '1x')
+  ],
+  hotel: [
+    S('Room reveal', 'Door opens, slow push-in to the window.', 'cine', '1x'),
+    S('Morning window light', 'Curtains open, light falling on the room.', 'cine', '1x'),
+    S('Window view timelapse', 'Clamp on the window or a chair.', 'lapse', '1x')
+  ],
+  transit: [
+    S('Window view', 'Claw clamp on the tray or ledge, scenery passing.', 'cine', '1x'),
+    S('Train arriving', 'Low angle on the platform as the train slides in.', 'slow', '1x'),
+    S('Reflection in the window', 'Your partner’s reflection over the passing view.', 'cine', '3x'),
+    S('Ticket and bento details', 'Ticket, ekiben, coffee on the tray.', 'cine', '3x'),
+    S('Walking with luggage', 'From behind through the station hall.', 'cine', '1x')
+  ],
+  harbour: [
+    S('Blue hour reflections', 'City lights on the water just after sunset.', 'night', '1x'),
+    S('Port tower compression', 'The tower and ships stacked on 3x.', 'cine', '3x'),
+    S('Silky harbour', 'Tripod at the water’s edge, long shutter.', 'blur', '1x'),
+    S('Waterfront walk', 'You two walking along the edge, wide.', 'cine', '1x')
+  ],
+  museum: [
+    S('Silhouette in the art', 'Partner in front of a lit piece. Expose for the light.', 'night', '1x'),
+    S('Symmetry push-in', 'Centre yourself and push slowly forward.', 'cine', '1x'),
+    S('Light and texture detail', 'Tight on surfaces, light, reflections.', 'cine', '3x')
+  ],
+  shopping: [
+    S('Window display', 'Tight on the display, street reflected in the glass.', 'cine', '3x'),
+    S('Hands on the find', 'Picking up the thing you came for.', 'cine', '3x'),
+    S('Bags walk', 'Walking out with bags, from behind.', 'cine', '1x')
+  ],
+  spot: [
+    S('Establishing wide', 'Where are we? One wide, locked-off shot.', 'cine', '1x'),
+    S('One detail', 'The thing that makes this place this place.', 'cine', '3x'),
+    S('You two in it', 'One shot of you both here.', 'cine', '1x')
+  ],
+  broll: [
+    S('Coffee or konbini run', 'Hands, cups, the till. Easy reel glue.', 'cine', '3x'),
+    S('Holding hands', 'Walking, tight on the hands.', 'slow', '1x'),
+    S('Footsteps', 'Gimbal low, tracking feet on a nice surface.', 'cine', '1x'),
+    S('Look back at the camera', 'Partner walks ahead and turns to smile.', 'slow', '1x'),
+    S('Golden hour anything', 'Whatever is glowing in the last hour of light.', 'cine', '1x'),
+    S('Sky and weather', 'Clouds, snow or rain, locked off.', 'lapse', '1x')
+  ]
+};
+
+const ICONS = { temple:'⛩️', garden:'🌿', street:'🏮', market:'🍢', food:'🍜', view:'🌆', castle:'🏯', park:'🎢', ski:'⛷️', monkey:'🐒', onsen:'♨️', hotel:'🛏️', transit:'🚄', harbour:'⚓', museum:'🖼️', shopping:'🛍️', spot:'📍' };
+
+// Order matters: first match wins
+const RULES = [
+  ['transit', /flight|arrival|shinkansen|\btrain\b|transfer|\bbus\b|kintetsu|\bjr\b|yudanaka to/i],
+  ['park', /disney|universal|\busj\b|nintendo|harry potter|studio tour/i],
+  ['ski', /\bski|okushiga|kogen/i],
+  ['monkey', /monkey|jigokudani/i],
+  ['onsen', /onsen/i],
+  ['hotel', /check in|hotel|airbnb/i],
+  ['view', /\bsky\b|sky building|tower|tsutenkaku|ropeway/i],
+  ['castle', /castle/i],
+  ['temple', /temple|shrine|senso-ji|todai-ji|\w+-ji\b|dera\b|taisha/i],
+  ['harbour', /harbo(u)?r|meriken|\bport\b/i],
+  ['museum', /museum|teamlab|art forest|house\b/i],
+  ['market', /market|omicho|nishiki|kuromon/i],
+  ['garden', /garden|\bpark\b|-en\b/i],
+  ['shopping', /shopping|parco|muji|jump shop|rockfish/i],
+  ['street', /asakusa|gion|chaya|ginza|shibuya|harajuku|omotesando|dotonbori|shinsekai|nakameguro|daikanyama|naramachi|akihabara|shinsaibashi|street|marunouchi|aoyama|umeda|shimokawaracho|ueno|grand green/i],
+  ['food', /dinner|lunch|sushi|steak|ramen|cafe|café|kama\b/i]
+];
+// Logistics that are not filming locations
+const SKIP = /^(find |flexible|return |early night|pack$|check out|collect|optional|finish |lunch$|dinner$)|luggage/i;
+
+// Approximate light for late Dec / early Jan
+const LIGHT = {
+  Tokyo:    ['06:48', '16:35'],
+  Narita:   ['06:46', '16:33'],
+  Nagano:   ['06:58', '16:40'],
+  Kanazawa: ['07:03', '16:46'],
+  Kyoto:    ['07:03', '16:51'],
+  Osaka:    ['07:04', '16:53']
+};
+
+// ---------- Local state (shots only; the planner is never written) ----------
+let state = JSON.parse(localStorage.getItem(STATE_KEY) || '{"got":{},"custom":{},"hidden":{},"closed":{}}');
+const save = () => localStorage.setItem(STATE_KEY, JSON.stringify(state));
+
+let itinerary = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); // {payload, syncedAt}
+let syncError = '';
+let view = 'shots';
+let selected = null;
+
+// ---------- Sync (read-only) ----------
+function secret() {
+  const planner = JSON.parse(localStorage.getItem(PLANNER_SYNC_KEY) || 'null');
+  return planner?.secret || localStorage.getItem(OWN_SECRET_KEY);
+}
+
+async function pull() {
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/planner_read', {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ secret: secret() })
+  });
+  if (!res.ok) throw Error(res.status === 401 ? 'That secret didn’t work' : 'Sync failed (' + res.status + ')');
+  const x = await res.json();
+  if (!x?.payload?.days) throw Error('Itinerary not found for that secret');
+  itinerary = { payload: x.payload, syncedAt: Date.now() };
+  localStorage.setItem(CACHE_KEY, JSON.stringify(itinerary));
+}
+
+async function refresh() {
+  try { await pull(); syncError = ''; }
+  catch (e) { syncError = navigator.onLine ? e.message : 'Offline'; }
+  render();
+}
+
+// ---------- Itinerary → locations ----------
+const clean = s => s.replace(/^\d{1,2}:\d{2}(\s*[–-]\s*\d{1,2}:\d{2})?\s*/, '').replace(/\s*\((booked|optional|aim[^)]*)\)/ig, '').trim();
+
+function placeCategory(name, places) {
+  const n = name.toLowerCase();
+  const hit = places.find(p => p[0] && p[0].toLowerCase() === n);
+  if (!hit) return null;
+  if (/food|café|bar/i.test(hit[1])) return 'food';
+  if (/shopping/i.test(hit[1])) return 'shopping';
+  return null;
+}
+
+function kindOf(name, places) {
+  const fromPlaces = placeCategory(name, places);
+  if (fromPlaces) return fromPlaces;
+  for (const [k, re] of RULES) if (re.test(name)) return k;
+  return 'spot';
+}
+
+function stopsFor(day, places) {
+  const slots = ['Morning', 'Afternoon', 'Evening'];
+  const seen = new Set(), out = [];
+  day.slice(2, 5).forEach((field, i) => {
+    String(field || '').split(';').map(s => s.trim()).filter(Boolean).forEach(raw => {
+      const name = clean(raw);
+      if (!name || SKIP.test(name) || seen.has(name.toLowerCase())) return;
+      seen.add(name.toLowerCase());
+      const kind = kindOf(name, places), prev = out[out.length - 1];
+      if (kind === 'transit' && prev?.kind === 'transit') { prev.name += ' · ' + name; return; } // one card per journey
+      out.push({ name, slot: slots[i], kind });
+    });
+  });
+  return out;
+}
+
+// ---------- Shots for a stop ----------
+function shotsFor(date, stop) {
+  const base = `${date}|${stop.name}`;
+  const lib = [...LIB[stop.kind]];
+  if (/nara park/i.test(stop.name)) lib.unshift(S('Deer bowing', 'Gimbal at deer height on 3x, catch the bow in slow motion.', 'slow', '3x'));
+  const suggested = lib.map(s => ({ ...s, key: `${base}|${s.t}` })).filter(s => !state.hidden[s.key]);
+  const custom = (state.custom[base] || []).map(t => ({ t, key: `${base}|+${t}`, custom: true }));
+  return { base, list: [...suggested, ...custom], hiddenCount: lib.length - suggested.length };
+}
+
+function dayShots(day, places) {
+  const stops = stopsFor(day, places);
+  stops.push({ name: 'Everyday B-roll', slot: 'Any time', kind: 'broll' });
+  return stops.map(st => ({ stop: st, ...shotsFor(day[0], st) }));
+}
+
+function dayCount(day, places) {
+  let got = 0, all = 0;
+  dayShots(day, places).forEach(g => g.list.forEach(s => { all++; if (state.got[s.key]) got++; }));
+  return { got, all };
+}
+
+// ---------- Helpers ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const dateOf = iso => new Date(iso + 'T12:00:00');
+const todayIso = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const shift = (hhmm, mins) => { const [h, m] = hhmm.split(':').map(Number), t = h * 60 + m + mins; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const ago = ms => { const m = Math.round((Date.now() - ms) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+// ---------- Render ----------
+function render() {
+  const app = document.getElementById('app');
+  if (!secret()) { app.innerHTML = connectView(); return; }
+  if (!itinerary) { app.innerHTML = `<div class="connect"><p>${esc(syncError || 'Loading your itinerary…')}</p></div>`; return; }
+
+  const { days, places = [], dayTitles = {} } = itinerary.payload;
+  const today = todayIso();
+  if (!selected || !days.some(d => d[0] === selected)) selected = (days.find(d => d[0] === today) || days[0])[0];
+
+  const status = syncError ? `${esc(syncError)} · last synced ${ago(itinerary.syncedAt)}` : `Synced ${ago(itinerary.syncedAt)}`;
+  app.innerHTML = `
+    <header>
+      <div class="top">
+        <div><h1>Shot list</h1><div class="status">${status}</div></div>
+        <div class="tabs">
+          <button data-view="shots" class="${view === 'shots' ? 'on' : ''}">Shots</button>
+          <button data-view="guide" class="${view === 'guide' ? 'on' : ''}">Kit guide</button>
+        </div>
+      </div>
+      ${view === 'shots' ? `<nav class="days">${days.map(d => dayChip(d, places, today)).join('')}</nav>` : '<div style="height:10px"></div>'}
+    </header>
+    <main>${view === 'shots' ? dayView(days.find(d => d[0] === selected), days.findIndex(d => d[0] === selected), places, dayTitles) : guideView()}</main>`;
+  if (view === 'shots') document.querySelector('.day.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+
+function dayChip(d, places, today) {
+  const date = dateOf(d[0]), c = dayCount(d, places);
+  const cls = ['day', d[0] === selected ? 'on' : '', d[0] === today ? 'today' : ''].join(' ');
+  return `<button class="${cls}" data-day="${d[0]}">
+    <small>${date.toLocaleDateString('en-GB', { weekday: 'short' })}</small>
+    <b>${date.getDate()}</b>
+    <small>${esc(d[1])}</small>
+    <i><span style="width:${c.all ? (100 * c.got / c.all) : 0}%"></span></i>
+  </button>`;
+}
+
+function dayView(day, index, places, dayTitles) {
+  const date = dateOf(day[0]);
+  const groups = dayShots(day, places);
+  const c = dayCount(day, places);
+  const [rise, set] = LIGHT[day[1]] || LIGHT.Tokyo;
+  const title = dayTitles[index] || '';
+  return `
+    <div class="eyebrow">${date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+    <h2>${esc(day[1])}${title ? ' · ' + esc(title) : ''}</h2>
+    <div class="light">
+      <span>🌅 Sunrise ${rise}</span>
+      <span>✨ Golden ${shift(set, -50)}–${set}</span>
+      <span>🌙 Blue ${shift(set, 5)}–${shift(set, 30)}</span>
+    </div>
+    <div class="progress"><div class="bar"><span style="width:${c.all ? 100 * c.got / c.all : 0}%"></span></div>${c.got} of ${c.all} shots</div>
+    ${groups.length === 1 ? '<div class="empty">Nothing planned for this day yet. Add stops in the planner and they show up here.</div>' : ''}
+    ${groups.map(stopView).join('')}`;
+}
+
+function stopView(g) {
+  const got = g.list.filter(s => state.got[s.key]).length;
+  const closed = state.closed[g.base] ?? (g.list.length > 0 && got === g.list.length);
+  return `
+    <section class="stop ${closed ? 'closed' : ''}">
+      <button class="stophead" data-toggle="${esc(g.base)}">
+        <span class="ico">${g.stop.kind === 'broll' ? '🎞️' : ICONS[g.stop.kind]}</span>
+        <span class="name"><b>${esc(g.stop.name)}</b><small>${g.stop.slot}</small></span>
+        <span class="count ${got === g.list.length && got ? 'full' : ''}">${got}/${g.list.length}</span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="shots">
+        ${g.list.map(shotView).join('')}
+        ${g.hiddenCount ? `<div class="hidden-note">${g.hiddenCount} suggestion${g.hiddenCount > 1 ? 's' : ''} removed · <button data-restore="${esc(g.base)}">bring back</button></div>` : ''}
+        <form class="add" data-add="${esc(g.base)}"><input placeholder="Add your own shot" aria-label="Add your own shot"><button>Add</button></form>
+      </div>
+    </section>`;
+}
+
+function shotView(s) {
+  return `
+    <div class="shot ${state.got[s.key] ? 'got' : ''}">
+      <button class="check" data-got="${esc(s.key)}" aria-label="Mark shot done">${CHECK}</button>
+      <button class="body" data-got="${esc(s.key)}">
+        <b>${esc(s.t)}</b>
+        ${s.how ? `<p>${esc(s.how)}</p><div class="tags"><span class="tag lens">${s.lens}</span><span class="tag">${PRESETS[s.p]}</span></div>` : ''}
+      </button>
+      <button class="remove" data-remove="${esc(s.key)}" aria-label="Remove shot">×</button>
+    </div>`;
+}
+
+function connectView() {
+  return `
+    <div class="connect">
+      <h2>Connect your itinerary</h2>
+      <p style="color:var(--muted)">Paste the sync secret from the planner’s Sync settings. This app only reads the itinerary.</p>
+      <form id="connect"><input id="secret" placeholder="Sync secret" autocomplete="off"><button>Connect</button></form>
+      ${syncError ? `<div class="err">${esc(syncError)}</div>` : ''}
+    </div>`;
+}
+
+function guideView() {
+  return `<div class="guide">
+    <div class="eyebrow">Osmo Pocket 4P · VND · tripod · claw clamp</div>
+    <h2>Kit guide</h2>
+
+    <h3>The look</h3>
+    <div class="card"><ul>
+      <li>Short, calm clips of 1–3 seconds, cut to the beat.</li>
+      <li>Golden and blue hour carry most of it. Plan the best stop of the day for the last hour of light.</li>
+      <li>Mix wides, 3x compression and tight details. A detail between two wides makes the cut feel smooth.</li>
+      <li>Something in the foreground (leaves, lanterns, a pillar) gives depth.</li>
+      <li>You two mostly from behind or small in the frame. Faces for the reaction moments.</li>
+      <li>Motion blur from a slow shutter (taxis, crowds, trains) adds energy between the calm shots.</li>
+    </ul></div>
+
+    <h3>Settings on each shot</h3>
+    <div class="card"><table>
+      <tr><td>24p · 1/50 · VND</td><td>Default cinematic. 4K, 24fps, shutter 1/50, D-Log 2 on the main lens. Turn the VND until exposure is right at 1/50.</td></tr>
+      <tr><td>120p slow-mo · 1/250</td><td>4K 120fps (240 max on main, 200 on 3x). Slow-mo turns log off, so it comes out in normal colour. Needs good light. VND lighter.</td></tr>
+      <tr><td>Tripod · 1/8s · VND max</td><td>Long shutter for blurred crowds, cars or water. Tripod or clamp, VND strongest, pro mode shutter 1/4–1/15.</td></tr>
+      <tr><td>24p · 1/50 · no ND</td><td>After dark. Take the VND off, keep 1/50, let ISO rise. Try Low-Light mode for neon.</td></tr>
+      <tr><td>Tripod · Timelapse</td><td>Timelapse on the tripod, or Hyperlapse while walking.</td></tr>
+    </table></div>
+
+    <h3>Lenses</h3>
+    <div class="card"><table>
+      <tr><td>1x · 20mm</td><td>Wides, walk-throughs, you two in the scene. Best dynamic range, D-Log 2 10-bit.</td></tr>
+      <tr><td>3x · 60mm</td><td>Compression (pagodas, streets, towers), details, faces. Older D-Log only, less dynamic range, so avoid harsh backlight.</td></tr>
+    </table></div>
+
+    <h3>Gimbal moves</h3>
+    <div class="card"><table>
+      <tr><td>Follow</td><td>Walk-and-follow, smooth pans. Default.</td></tr>
+      <tr><td>Tilt locked</td><td>Clean sideways slides and push-ins with a level horizon.</td></tr>
+      <tr><td>FPV</td><td>Rolling reveals and fast moves. Use sparingly.</td></tr>
+      <tr><td>Slow is pro</td><td>Move half as fast as feels natural. Hold 2 seconds still at the start and end of every move so the edit has room.</td></tr>
+    </table></div>
+
+    <h3>Tripod and claw clamp</h3>
+    <div class="card"><ul>
+      <li>Clamp on train trays, window ledges, railings and café tables for window views and timelapses.</li>
+      <li>Big temples and parks may ban tripods. The clamp on a railing is the quiet option.</li>
+      <li>Never film inside shared onsen baths.</li>
+    </ul></div>
+
+    <h3>Building the reel</h3>
+    <div class="card"><ul>
+      <li>Hook in the first second: your strongest wide or a striking detail.</li>
+      <li>Then 8–15 clips: arrival, details, the place, you two, one reaction.</li>
+      <li>End on a calm wide or a look back at the camera.</li>
+      <li>The references are 16:9 clips posted as reels. Shoot 16:9 4K so you can post them the same way or crop to 9:16.</li>
+    </ul></div>
+  </div>`;
+}
+
+// ---------- Events ----------
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.view) { view = b.dataset.view; render(); scrollTo(0, 0); }
+  else if (b.dataset.day) { selected = b.dataset.day; render(); scrollTo(0, 0); }
+  else if (b.dataset.got) { const k = b.dataset.got; state.got[k] ? delete state.got[k] : state.got[k] = true; save(); render(); }
+  else if (b.dataset.toggle) { const sec = b.closest('section'); state.closed[b.dataset.toggle] = !sec.classList.contains('closed'); save(); render(); }
+  else if (b.dataset.remove) { removeShot(b.dataset.remove); save(); render(); }
+  else if (b.dataset.restore) { Object.keys(state.hidden).filter(k => k.startsWith(b.dataset.restore + '|')).forEach(k => delete state.hidden[k]); save(); render(); }
+});
+
+function removeShot(key) {
+  const i = key.indexOf('|+');
+  if (i === -1) { state.hidden[key] = true; delete state.got[key]; return; }
+  const base = key.slice(0, i), t = key.slice(i + 2);
+  state.custom[base] = state.custom[base].filter(x => x !== t);
+  delete state.got[key];
+}
+
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (e.target.id === 'connect') {
+    localStorage.setItem(OWN_SECRET_KEY, document.getElementById('secret').value.trim());
+    await refresh();
+    if (syncError) { localStorage.removeItem(OWN_SECRET_KEY); render(); }
+    return;
+  }
+  const base = e.target.dataset.add, t = e.target.querySelector('input').value.trim();
+  if (!base || !t) return;
+  (state.custom[base] ||= []).includes(t) || state.custom[base].push(t);
+  delete state.closed[base];
+  save(); render();
+  document.querySelector(`form[data-add="${CSS.escape(base)}"] input`)?.focus();
+});
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden && secret()) refresh(); });
+
+render();
+if (secret()) refresh();
+</script>
+</body>
+</html>
