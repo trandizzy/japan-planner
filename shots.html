@@ -6,92 +6,101 @@
 <meta name="theme-color" content="#f6f3ee">
 <title>Shot ideas · Japan</title>
 <style>
-:root{--paper:#f6f3ee;--card:#fff;--ink:#1b1a18;--muted:#7a766f;--line:#ebe6de;--accent:#d9653b;--gold:#e9a23b;--done:#2f6b4f;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
+:root{--paper:#f5f6fb;--card:#fff;--ink:#141a33;--muted:#6b7190;--line:#e6e8f2;--accent:#7c3aed;--done:#10b981;--c1:#6366f1;--c2:#a855f7;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;background:radial-gradient(600px 380px at 100% -60px,#f5d0fe 0,transparent 70%),radial-gradient(700px 420px at -10% -40px,#c7d2fe 0,transparent 70%),radial-gradient(600px 500px at 50% 110%,#ccfbf1 0,transparent 70%),var(--paper);background-attachment:fixed}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
-main{max-width:680px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+main{max-width:680px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
 .topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin:2px 2px 12px}
-.topline b{font-family:var(--serif);font-size:17px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.topline b{font-size:18px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Bottom tab bar */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fffffff0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
-.tabbar button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;font-size:11px;font-weight:600;color:var(--muted)}
-.tabbar button span{font-size:20px;line-height:1;filter:grayscale(1);opacity:.6}
-.tabbar button.on{color:var(--ink)}
-.tabbar button.on span{filter:none;opacity:1}
+.tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;display:flex;gap:4px;max-width:440px;margin:auto;padding:6px;border-radius:22px;background:#ffffffd9;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid #ffffff;box-shadow:0 10px 30px #1e1b4b1f}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;border-radius:16px;font-size:11px;font-weight:650;color:var(--muted);transition:.2s}
+.tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:#fff;background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 6px 16px #7c3aed40}
 
-/* Day strip */
-.days{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px 4px;scrollbar-width:none}
-.days::-webkit-scrollbar{display:none}
-.day{flex:none;width:58px;padding:8px 0 9px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center;line-height:1.1}
-.day b{display:block;font-size:18px;font-family:var(--serif)}
-.day small{display:block;font-size:10px;color:var(--muted);letter-spacing:.04em}
-.day .city{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
-.day.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.day.on small{color:#c9c4bb}
-.day.today{box-shadow:inset 0 0 0 2px var(--accent)}
-.day.on.today{box-shadow:none}
+/* Trip rail: days grouped by city */
+.rail{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.rail::-webkit-scrollbar{display:none}
+.citygroup{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:22px;background:#ffffff99;border:1px solid #fff;box-shadow:0 4px 14px #1e1b4b0d;scroll-snap-align:start}
+.grouphead{display:flex;align-items:baseline;gap:8px;padding:0 4px}
+.grouphead b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grouphead span{font-size:11px;color:var(--muted)}
+.citydays{display:flex;gap:8px}
+.day{flex:none;width:128px;min-height:78px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:left;transition:.2s}
+.day b{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.day span{font-size:12px;line-height:1.25;color:#3b4163;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.day.on{background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent;color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--c2) 35%,transparent)}
+.day.on span{color:#fff}
+.day.today{box-shadow:inset 0 0 0 2px var(--c1)}
+.day.on.today{box-shadow:0 8px 20px color-mix(in srgb,var(--c2) 35%,transparent)}
 
 /* Day hero */
-.hero{position:relative;border-radius:24px;padding:22px 20px 18px;color:#fff;overflow:hidden;margin-bottom:14px;background:linear-gradient(160deg,#20263a 0%,#3b3550 45%,#9a5a4a 85%,#d9884f 110%)}
-.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 85% 110%,#f2b46b55,transparent 60%);pointer-events:none}
-.hero .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f3c9a3;font-weight:700}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.02;letter-spacing:-.02em;margin:6px 0 4px}
-.hero .sub{color:#e6dfe6;font-size:14px;margin:0}
-.hero .now{position:relative;z-index:1;margin-top:14px;font-size:14px;font-weight:600;color:#ffe2c2}
-.light{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.light span{font-size:12px;background:#ffffff1f;border:1px solid #ffffff2a;border-radius:20px;padding:4px 10px;color:#fff}
-.pre{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.hero{position:relative;border-radius:26px;padding:22px 20px 18px;color:#fff;overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 14px 34px color-mix(in srgb,var(--c2) 30%,transparent)}
+.hero:before{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-110px;border-radius:50%;background:radial-gradient(circle,#ffffff40,transparent 65%)}
+.hero:after{content:"";position:absolute;width:220px;height:220px;left:-70px;bottom:-130px;border-radius:50%;background:radial-gradient(circle,#fde68a55,transparent 65%)}
+.hero>*{position:relative;z-index:1}
+.hero .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ffffffd0;font-weight:700}
+.hero h1{font-weight:800;font-size:38px;line-height:1.02;letter-spacing:-.035em;margin:6px 0 4px}
+.hero .sub{color:#ffffffe0;font-size:14.5px;margin:0}
+.hero .now{margin-top:14px;display:inline-block;font-size:13.5px;font-weight:650;background:#ffffff2e;border:1px solid #ffffff40;border-radius:12px;padding:7px 11px}
+.light{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.light svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.light span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;background:#1e1b4b2e;border-radius:20px;padding:4px 10px;color:#fff}
+.pre{font-size:13px;color:#4c5375;background:#ffffffb3;border:1px solid #fff;border-radius:14px;padding:10px 14px;margin-bottom:12px}
 
 /* Filter chips */
 .filters{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
-.filters button{flex:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:#4c4943}
-.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters button{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;padding:7px 12px 7px 8px;border-radius:20px;background:#fff;border:1px solid var(--line);color:#3b4163}
+.filters button i{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--f1),var(--f2))}
+.filters button.all{padding-left:12px}
+.filters button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--f1,#6366f1),var(--f2,#a855f7));box-shadow:0 6px 14px #7c3aed30}
+.filters button.on i{background:#ffffff55}
 
 /* Stops */
-section.stop{background:var(--card);border-radius:20px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000a}
+section.stop{background:var(--card);border-radius:22px;margin-bottom:12px;overflow:hidden;border:1px solid #fff;box-shadow:0 1px 2px #1e1b4b0a,0 8px 24px #1e1b4b0f}
 .stophead{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left}
-.stophead .ico{flex:none;width:40px;height:40px;border-radius:12px;background:#f6efe7;display:grid;place-items:center;font-size:20px}
+.stophead .ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 16%,#fff),color-mix(in srgb,var(--c2) 22%,#fff))}
 .stophead .name{flex:1;min-width:0}
-.stophead .name b{display:block;font-size:16px;font-weight:650;overflow-wrap:anywhere;line-height:1.25}
+.stophead .name b{display:block;font-size:16px;font-weight:700;overflow-wrap:anywhere;line-height:1.25}
 .stophead .name small{color:var(--muted);font-size:12px}
-.count{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
-.chev{color:#b9b4ab;font-size:13px;transition:transform .2s}
+.count{font-size:12px;font-weight:700;color:#047857;background:#d1fae5;border-radius:20px;padding:2px 8px;white-space:nowrap}
+.chev{color:#a3a8c3;font-size:12px;transition:transform .2s}
 section.stop.closed .chev{transform:rotate(-90deg)}
 section.stop.closed .shots{display:none}
 
 /* Shot idea cards */
 .shots{padding:0 10px 10px}
 .shot{display:flex;gap:12px;align-items:flex-start;padding:12px 10px}
-.shot + .shot{border-top:1px solid #f2eee8}
-.badge{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:#f4f1ec}
-.badge.cine{background:#eef1f7}.badge.slow{background:#f1eef8}.badge.blur{background:#eaf4f1}.badge.night{background:#ebedf6}.badge.lapse{background:#fbf1e3}
+.shot + .shot{border-top:1px solid #f0f1f7}
+.badge{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--f1),var(--f2));box-shadow:0 4px 10px color-mix(in srgb,var(--f2) 30%,transparent)}
+.badge svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .body{flex:1;min-width:0}
-.body b{display:block;font-weight:650;font-size:15px}
-.body p{margin:2px 0 7px;color:#5b5852;font-size:13.5px}
+.body b{display:block;font-weight:700;font-size:15px}
+.body p{margin:2px 0 7px;color:#4c5375;font-size:13.5px}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
-.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:#f4f1ec;color:#5b5852}
-.tag.lens{background:#fbe9e1;color:#a4482a}
+.tag{font-size:11px;font-weight:650;border-radius:6px;padding:2px 7px;background:#f0f1f8;color:#4c5375}
+.tag.lens{background:color-mix(in srgb,var(--f1) 14%,#fff);color:color-mix(in srgb,var(--f1) 80%,#000)}
 .side{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
-.got{width:32px;height:32px;border-radius:50%;border:1.5px solid #d8d3ca;display:grid;place-items:center;color:transparent;font-size:15px}
-.shot.done .got{background:var(--done);border-color:var(--done);color:#fff}
+.got{width:32px;height:32px;border-radius:50%;border:1.5px solid #d5d8e8;display:grid;place-items:center;color:transparent;font-size:15px;font-weight:700}
+.shot.done .got{background:linear-gradient(135deg,#10b981,#06b6d4);border-color:transparent;color:#fff}
 .shot.done .body b,.shot.done .body p{opacity:.45}
-.remove{color:#c2bdb4;font-size:18px;line-height:1;padding:2px 6px}
+.remove{color:#b9bdd3;font-size:18px;line-height:1;padding:2px 6px}
 .add{display:flex;gap:8px;padding:6px 10px 4px}
-.add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#faf8f5}
-.add button{border-radius:12px;padding:10px 14px;background:var(--ink);color:#fff;font-weight:600}
+.add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f8f9fd}
+.add button{border-radius:12px;padding:10px 14px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:650}
 .hidden-note{font-size:12px;color:var(--muted);padding:6px 12px 0}
 .hidden-note button{text-decoration:underline;color:var(--muted)}
-.empty{background:var(--card);border:1px dashed #d8d3ca;border-radius:20px;padding:18px;color:var(--muted);margin-bottom:12px;text-align:center}
+.empty{background:#ffffffb3;border:1px dashed #c9cde3;border-radius:22px;padding:18px;color:var(--muted);margin-bottom:12px;text-align:center}
 
 /* Guide */
-.guide h1{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:-.02em;margin:4px 0 2px}
-.guide .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.guide h1{font-weight:800;font-size:34px;letter-spacing:-.02em;margin:4px 0 2px}
+.guide .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;background:linear-gradient(90deg,#6366f1,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
 .guide h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 4px 8px}
-.guide .card{background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000a}
+.guide .card{background:var(--card);border:1px solid #fff;border-radius:22px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000a}
 .guide table{width:100%;border-collapse:collapse;font-size:13.5px}
 .guide td{padding:8px 0;border-bottom:1px solid #f2eee8;vertical-align:top}
 .guide td:first-child{font-weight:650;width:40%;padding-right:10px}
@@ -101,9 +110,9 @@ section.stop.closed .shots{display:none}
 
 /* Connect */
 .connect{max-width:420px;margin:12vh auto 0;padding:0 20px}
-.connect h1{font-family:var(--serif);font-weight:600}
+.connect h1{font-weight:800;letter-spacing:-.03em}
 .connect input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0 10px;background:#fff}
-.connect button{width:100%;padding:12px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}
+.connect button{width:100%;padding:12px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;font-weight:600}
 .err{color:var(--accent);font-size:13px;margin-top:8px}
 </style>
 </head>
@@ -378,8 +387,29 @@ const mins = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60
 const time12 = total => { const h = Math.floor(total / 60) % 24, m = total % 60; return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
 const span = total => total < 60 ? `${total} min` : `${Math.floor(total / 60)} h ${total % 60 ? (total % 60) + ' min' : ''}`.trim();
 const ago = ms => { const m = Math.round((Date.now() - ms) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
-const BADGE = { cine: '🎬', slow: '🐢', blur: '💨', night: '🌙', lapse: '⏱️' };
-const FILTERS = [['all', 'All ideas'], ['cine', '🎬 Cinematic'], ['slow', '🐢 Slow-mo'], ['blur', '💨 Motion blur'], ['night', '🌙 Night'], ['lapse', '⏱️ Timelapse']];
+// Line icons (24px viewBox, stroked)
+const svg = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
+const ICON = {
+  cine:  svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>'),
+  slow:  svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'),
+  blur:  svg('<path d="M3 8h11M3 12h15M3 16h9"/><circle cx="19" cy="16" r="2"/>'),
+  night: svg('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+  lapse: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  idea:  svg('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
+  today: svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
+  trip:  svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  rise:  svg('<path d="M4 18h16M7 14a5 5 0 0 1 10 0M12 4v4M9.5 6.5L12 4l2.5 2.5"/>'),
+  sun:   svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  set:   svg('<path d="M4 18h16M7 14a5 5 0 0 1 10 0M12 4v4M9.5 5.5L12 8l2.5-2.5"/>'),
+  moon:  svg('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+  guide: svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>')
+};
+// Gradient per shot type and per city
+const TONE = { cine: ['#6366f1', '#8b5cf6'], slow: ['#ec4899', '#f43f5e'], blur: ['#06b6d4', '#3b82f6'], night: ['#4f46e5', '#0f172a'], lapse: ['#f59e0b', '#f97316'], idea: ['#10b981', '#06b6d4'] };
+const CITY = { Tokyo: ['#6366f1', '#a855f7'], Nagano: ['#0ea5e9', '#14b8a6'], Kanazawa: ['#f59e0b', '#ef4444'], Kyoto: ['#ec4899', '#f97316'], Osaka: ['#8b5cf6', '#ec4899'], Narita: ['#3b82f6', '#06b6d4'] };
+const tone = ([a, b], p = 'c') => `--${p}1:${a};--${p}2:${b}`;
+const cityTone = city => tone(CITY[city] || CITY.Tokyo);
+const FILTERS = [['all', 'All ideas'], ['cine', 'Cinematic'], ['slow', 'Slow-mo'], ['blur', 'Motion blur'], ['night', 'Night'], ['lapse', 'Timelapse']];
 
 function lightTimes(city) {
   const [rise, set] = (LIGHT[city] || LIGHT.Tokyo).map(mins);
@@ -390,11 +420,11 @@ function lightTimes(city) {
 function lightNow(L) {
   const d = new Date(), now = d.getHours() * 60 + d.getMinutes();
   if (now < L.rise) return `Sunrise at ${time12(L.rise)}`;
-  if (now < L.rise + 50) return `☀️ Soft morning light now, until ${time12(L.rise + 50)}`;
-  if (now < L.goldenStart) return `✨ Golden hour in ${span(L.goldenStart - now)}, at ${time12(L.goldenStart)}`;
-  if (now < L.set) return `✨ Golden hour now. Sunset at ${time12(L.set)}`;
-  if (now < L.blueEnd) return `🌙 Blue hour now, until ${time12(L.blueEnd)}`;
-  return '🌙 After dark: neon, night and slow-shutter shots';
+  if (now < L.rise + 50) return `Soft morning light now, until ${time12(L.rise + 50)}`;
+  if (now < L.goldenStart) return `Golden hour in ${span(L.goldenStart - now)}, at ${time12(L.goldenStart)}`;
+  if (now < L.set) return `Golden hour now. Sunset at ${time12(L.set)}`;
+  if (now < L.blueEnd) return `Blue hour now, until ${time12(L.blueEnd)}`;
+  return 'After dark: neon, night and slow-shutter shots';
 }
 
 // ---------- Render ----------
@@ -409,40 +439,63 @@ function render() {
   if (!selected || !days.some(d => d[0] === selected)) selected = (todayDay || days[0])[0];
 
   const status = syncError ? `${esc(syncError)} · synced ${ago(itinerary.syncedAt)}` : `Synced ${ago(itinerary.syncedAt)}`;
-  let body;
+  let body, toneCity;
   if (view === 'guide') body = guideView();
   else if (view === 'today') {
     const day = todayDay || (today < days[0][0] ? days[0] : days[days.length - 1]);
     const note = todayDay ? '' : today < days[0][0]
       ? `<div class="pre">The trip starts ${dateOf(days[0][0]).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. Here’s day one to get you thinking.</div>`
       : `<div class="pre">The trip is over. Here’s the last day.</div>`;
+    toneCity = day[1];
     body = note + dayView(day, days.indexOf(day), places, dayTitles, !!todayDay);
   } else {
     const day = days.find(d => d[0] === selected);
-    body = `<nav class="days">${days.map(d => dayChip(d, today)).join('')}</nav>` + dayView(day, days.indexOf(day), places, dayTitles, day[0] === today);
+    toneCity = day[1];
+    body = tripRail(days, dayTitles, places, today) + dayView(day, days.indexOf(day), places, dayTitles, day[0] === today);
   }
 
   app.innerHTML = `
-    <main>
+    <main style="${cityTone(toneCity)}">
       <div class="topline"><b>Shot ideas</b><span>${status}</span></div>
       ${body}
     </main>
     <nav class="tabbar">
-      <button data-view="today" class="${view === 'today' ? 'on' : ''}"><span>🎥</span>Today</button>
-      <button data-view="trip" class="${view === 'trip' ? 'on' : ''}"><span>🗾</span>Trip</button>
-      <button data-view="guide" class="${view === 'guide' ? 'on' : ''}"><span>📖</span>Kit guide</button>
+      <button data-view="today" class="${view === 'today' ? 'on' : ''}">${ICON.today}Today</button>
+      <button data-view="trip" class="${view === 'trip' ? 'on' : ''}">${ICON.trip}Trip</button>
+      <button data-view="guide" class="${view === 'guide' ? 'on' : ''}">${ICON.guide}Kit guide</button>
     </nav>`;
-  if (view === 'trip') document.querySelector('.day.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  if (view === 'trip') {
+    // Show the city group from its start if the selected day fits, else bring the selected day in
+    const a = document.querySelector('.day.on').getBoundingClientRect(), g = document.querySelector('.day.on').closest('.citygroup').getBoundingClientRect();
+    document.querySelector('.rail').scrollLeft += (a.right - g.left <= innerWidth - 32 ? g.left : a.left - 10) - 16;
+  }
 }
 
-function dayChip(d, today) {
-  const date = dateOf(d[0]);
-  const cls = ['day', d[0] === selected ? 'on' : '', d[0] === today ? 'today' : ''].join(' ');
-  return `<button class="${cls}" data-day="${d[0]}">
-    <small>${date.toLocaleDateString('en-GB', { weekday: 'short' })}</small>
-    <b>${date.getDate()}</b>
-    <small class="city">${esc(d[1])}</small>
-  </button>`;
+// Consecutive days in the same city form one group, like the planner's itinerary rail
+function tripRail(days, dayTitles, places, today) {
+  const groups = [];
+  days.forEach((d, i) => {
+    const last = groups[groups.length - 1];
+    if (last && last.city === d[1]) last.items.push([d, i]); else groups.push({ city: d[1], items: [[d, i]] });
+  });
+  const dm = iso => { const x = dateOf(iso); return `${x.getDate()} ${x.toLocaleDateString('en-GB', { month: 'short' })}`; };
+  return `<nav class="rail">${groups.map(g => {
+    const first = g.items[0][0][0], last = g.items[g.items.length - 1][0][0], n = g.items.length;
+    return `<div class="citygroup" style="${cityTone(g.city)}">
+      <div class="grouphead"><b>${esc(g.city)}</b><span>${dm(first)}${n > 1 ? ' – ' + dm(last) : ''} · ${n} day${n > 1 ? 's' : ''}</span></div>
+      <div class="citydays">${g.items.map(([d, i]) => {
+        const cls = ['day', d[0] === selected ? 'on' : '', d[0] === today ? 'today' : ''].join(' ');
+        return `<button class="${cls}" data-day="${d[0]}"><b>${dateOf(d[0]).getDate()}</b><span>${esc(dayLabel(d, i, dayTitles, places))}</span></button>`;
+      }).join('')}</div>
+    </div>`;
+  }).join('')}</nav>`;
+}
+
+// Short name for a day: the planner's day title, else its first two stops
+function dayLabel(d, i, dayTitles, places) {
+  if (dayTitles[i]) return dayTitles[i];
+  const names = stopsFor(d, places).filter(s => s.kind !== 'transit' && s.kind !== 'hotel').map(s => s.name);
+  return names.slice(0, 2).join(' & ') || (stopsFor(d, places)[0]?.name ?? 'Free day');
 }
 
 function dayView(day, index, places, dayTitles, isToday) {
@@ -457,13 +510,13 @@ function dayView(day, index, places, dayTitles, isToday) {
       ${title ? `<p class="sub">${esc(title)}</p>` : ''}
       ${isToday ? `<div class="now">${lightNow(L)}</div>` : ''}
       <div class="light">
-        <span>🌅 ${time12(L.rise)}</span>
-        <span>✨ Golden ${time12(L.goldenStart)}</span>
-        <span>🌇 Sunset ${time12(L.set)}</span>
-        <span>🌙 Blue until ${time12(L.blueEnd)}</span>
+        <span>${ICON.rise}${time12(L.rise)}</span>
+        <span>${ICON.sun}Golden ${time12(L.goldenStart)}</span>
+        <span>${ICON.set}Sunset ${time12(L.set)}</span>
+        <span>${ICON.moon}Blue until ${time12(L.blueEnd)}</span>
       </div>
     </div>
-    <div class="filters">${FILTERS.map(([k, label]) => `<button data-filter="${k}" class="${filter === k ? 'on' : ''}">${label}</button>`).join('')}</div>
+    <div class="filters">${FILTERS.map(([k, label]) => `<button data-filter="${k}" class="${k === 'all' ? 'all' : ''} ${filter === k ? 'on' : ''}" style="${k === 'all' ? '' : tone(TONE[k], 'f')}">${k === 'all' ? '' : '<i></i>'}${label}</button>`).join('')}</div>
     ${groups.length === 1 ? '<div class="empty">Nothing planned for this day yet. Stops you add in the planner show up here.</div>' : ''}
     ${groups.map(stopView).join('')}`;
 }
@@ -491,8 +544,8 @@ function stopView(g) {
 
 function shotView(s) {
   return `
-    <div class="shot ${state.got[s.key] ? 'done' : ''}">
-      <span class="badge ${s.p || ''}">${s.custom ? '💡' : BADGE[s.p]}</span>
+    <div class="shot ${state.got[s.key] ? 'done' : ''}" style="${tone(TONE[s.p || 'idea'], 'f')}">
+      <span class="badge">${ICON[s.p || 'idea']}</span>
       <div class="body">
         <b>${esc(s.t)}</b>
         ${s.how ? `<p>${esc(s.how)}</p><div class="tags"><span class="tag lens">${s.lens}</span><span class="tag">${PRESETS[s.p]}</span></div>` : ''}
