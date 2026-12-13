@@ -3,82 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f5f0">
-<title>Shot list · Japan</title>
+<meta name="theme-color" content="#f6f3ee">
+<title>Shot ideas · Japan</title>
 <style>
-:root{--paper:#f7f5f0;--card:#fff;--ink:#1d1d1b;--muted:#77756e;--line:#e6e3dc;--accent:#c8553d;--done:#2f6b4f;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
+:root{--paper:#f6f3ee;--card:#fff;--ink:#1b1a18;--muted:#7a766f;--line:#ebe6de;--accent:#d9653b;--gold:#e9a23b;--done:#2f6b4f;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
-header{position:sticky;top:0;z-index:5;background:#f7f5f0ee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:auto}
-h1{margin:0;font-size:20px;letter-spacing:-.02em}
-.status{font-size:12px;color:var(--muted)}
-.tabs{display:flex;gap:4px;background:#ebe8e1;border-radius:10px;padding:3px}
-.tabs button{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
-.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0001}
-.days{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;max-width:720px;margin:auto;scrollbar-width:none}
+main{max-width:680px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+.topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin:2px 2px 12px}
+.topline b{font-family:var(--serif);font-size:17px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+
+/* Bottom tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fffffff0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.tabbar button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;font-size:11px;font-weight:600;color:var(--muted)}
+.tabbar button span{font-size:20px;line-height:1;filter:grayscale(1);opacity:.6}
+.tabbar button.on{color:var(--ink)}
+.tabbar button.on span{filter:none;opacity:1}
+
+/* Day strip */
+.days{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px 4px;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}
-.day{flex:none;min-width:62px;padding:7px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:center;line-height:1.15}
-.day b{display:block;font-size:17px}
-.day small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.day i{display:block;height:3px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
-.day i span{display:block;height:100%;background:var(--done)}
+.day{flex:none;width:58px;padding:8px 0 9px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center;line-height:1.1}
+.day b{display:block;font-size:18px;font-family:var(--serif)}
+.day small{display:block;font-size:10px;color:var(--muted);letter-spacing:.04em}
+.day .city{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
 .day.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.day.on small{color:#bbb}
-.day.today{border-color:var(--accent)}
-main{max-width:720px;margin:auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
-.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-h2{font-size:28px;letter-spacing:-.03em;margin:4px 0 6px;line-height:1.1}
-.light{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
-.light span{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 10px}
-.progress{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:18px}
-.bar{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--done);transition:width .3s}
-section.stop{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
-.stophead{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;text-align:left}
-.stophead .ico{font-size:20px;width:26px;text-align:center}
+.day.on small{color:#c9c4bb}
+.day.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.day.on.today{box-shadow:none}
+
+/* Day hero */
+.hero{position:relative;border-radius:24px;padding:22px 20px 18px;color:#fff;overflow:hidden;margin-bottom:14px;background:linear-gradient(160deg,#20263a 0%,#3b3550 45%,#9a5a4a 85%,#d9884f 110%)}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 85% 110%,#f2b46b55,transparent 60%);pointer-events:none}
+.hero .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f3c9a3;font-weight:700}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.02;letter-spacing:-.02em;margin:6px 0 4px}
+.hero .sub{color:#e6dfe6;font-size:14px;margin:0}
+.hero .now{position:relative;z-index:1;margin-top:14px;font-size:14px;font-weight:600;color:#ffe2c2}
+.light{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.light span{font-size:12px;background:#ffffff1f;border:1px solid #ffffff2a;border-radius:20px;padding:4px 10px;color:#fff}
+.pre{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+
+/* Filter chips */
+.filters{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:#4c4943}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Stops */
+section.stop{background:var(--card);border-radius:20px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000a}
+.stophead{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left}
+.stophead .ico{flex:none;width:40px;height:40px;border-radius:12px;background:#f6efe7;display:grid;place-items:center;font-size:20px}
 .stophead .name{flex:1;min-width:0}
-.stophead .name b{display:block;font-size:16px;overflow-wrap:anywhere}
+.stophead .name b{display:block;font-size:16px;font-weight:650;overflow-wrap:anywhere;line-height:1.25}
 .stophead .name small{color:var(--muted);font-size:12px}
-.count{font-size:12px;font-weight:700;color:var(--muted);background:#f2f0ea;border-radius:20px;padding:3px 9px;white-space:nowrap}
-.count.full{background:#e3efe8;color:var(--done)}
-.chev{color:var(--muted);transition:transform .2s}
+.count{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.chev{color:#b9b4ab;font-size:13px;transition:transform .2s}
 section.stop.closed .chev{transform:rotate(-90deg)}
 section.stop.closed .shots{display:none}
-.shots{border-top:1px solid var(--line)}
-.shot{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid #f0eee8}
-.shot:last-child{border-bottom:0}
-.check{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #cfccc4;display:grid;place-items:center;margin-top:1px;transition:.15s}
-.check svg{opacity:0;width:14px;height:14px}
-.shot.got .check{background:var(--done);border-color:var(--done)}
-.shot.got .check svg{opacity:1}
-.shot.got .body b{color:var(--muted);text-decoration:line-through}
-.body{flex:1;min-width:0;text-align:left}
-.body b{display:block;font-weight:600}
-.body p{margin:2px 0 6px;color:#57554f;font-size:13.5px}
+
+/* Shot idea cards */
+.shots{padding:0 10px 10px}
+.shot{display:flex;gap:12px;align-items:flex-start;padding:12px 10px}
+.shot + .shot{border-top:1px solid #f2eee8}
+.badge{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:#f4f1ec}
+.badge.cine{background:#eef1f7}.badge.slow{background:#f1eef8}.badge.blur{background:#eaf4f1}.badge.night{background:#ebedf6}.badge.lapse{background:#fbf1e3}
+.body{flex:1;min-width:0}
+.body b{display:block;font-weight:650;font-size:15px}
+.body p{margin:2px 0 7px;color:#5b5852;font-size:13.5px}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
-.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:#f2f0ea;color:#57554f}
-.tag.lens{background:#fbeae5;color:#9c3d29}
-.remove{flex:none;color:#b5b2aa;font-size:20px;line-height:1;padding:2px 4px}
-.add{display:flex;gap:8px;padding:10px 16px 14px}
-.add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#faf9f6}
-.add button{border-radius:10px;padding:9px 14px;background:var(--ink);color:#fff;font-weight:600}
-.empty{background:#fff;border:1px dashed #d8d5cc;border-radius:16px;padding:18px;color:var(--muted);margin-bottom:12px}
-.hidden-note{font-size:12px;color:var(--muted);padding:0 16px 12px}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:#f4f1ec;color:#5b5852}
+.tag.lens{background:#fbe9e1;color:#a4482a}
+.side{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.got{width:32px;height:32px;border-radius:50%;border:1.5px solid #d8d3ca;display:grid;place-items:center;color:transparent;font-size:15px}
+.shot.done .got{background:var(--done);border-color:var(--done);color:#fff}
+.shot.done .body b,.shot.done .body p{opacity:.45}
+.remove{color:#c2bdb4;font-size:18px;line-height:1;padding:2px 6px}
+.add{display:flex;gap:8px;padding:6px 10px 4px}
+.add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#faf8f5}
+.add button{border-radius:12px;padding:10px 14px;background:var(--ink);color:#fff;font-weight:600}
+.hidden-note{font-size:12px;color:var(--muted);padding:6px 12px 0}
 .hidden-note button{text-decoration:underline;color:var(--muted)}
-.guide h3{font-size:17px;margin:24px 0 8px}
-.guide .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.empty{background:var(--card);border:1px dashed #d8d3ca;border-radius:20px;padding:18px;color:var(--muted);margin-bottom:12px;text-align:center}
+
+/* Guide */
+.guide h1{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:-.02em;margin:4px 0 2px}
+.guide .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.guide h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 4px 8px}
+.guide .card{background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000a}
 .guide table{width:100%;border-collapse:collapse;font-size:13.5px}
-.guide td{padding:7px 0;border-bottom:1px solid #f0eee8;vertical-align:top}
-.guide td:first-child{font-weight:600;width:38%;padding-right:10px}
+.guide td{padding:8px 0;border-bottom:1px solid #f2eee8;vertical-align:top}
+.guide td:first-child{font-weight:650;width:40%;padding-right:10px}
 .guide tr:last-child td{border-bottom:0}
 .guide ul{margin:0;padding-left:18px}
-.guide li{margin:4px 0}
+.guide li{margin:5px 0}
+
+/* Connect */
 .connect{max-width:420px;margin:12vh auto 0;padding:0 20px}
-.connect input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0 10px;background:#fff}
-.connect button{width:100%;padding:12px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600}
+.connect h1{font-family:var(--serif);font-weight:600}
+.connect input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0 10px;background:#fff}
+.connect button{width:100%;padding:12px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}
 .err{color:var(--accent);font-size:13px;margin-top:8px}
 </style>
 </head>
@@ -264,7 +289,8 @@ const save = () => localStorage.setItem(STATE_KEY, JSON.stringify(state));
 
 let itinerary = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); // {payload, syncedAt}
 let syncError = '';
-let view = 'shots';
+let view = 'today';
+let filter = 'all';
 let selected = null;
 
 // ---------- Sync (read-only) ----------
@@ -343,19 +369,33 @@ function dayShots(day, places) {
   return stops.map(st => ({ stop: st, ...shotsFor(day[0], st) }));
 }
 
-function dayCount(day, places) {
-  let got = 0, all = 0;
-  dayShots(day, places).forEach(g => g.list.forEach(s => { all++; if (state.got[s.key]) got++; }));
-  return { got, all };
-}
 
 // ---------- Helpers ----------
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const dateOf = iso => new Date(iso + 'T12:00:00');
 const todayIso = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-const shift = (hhmm, mins) => { const [h, m] = hhmm.split(':').map(Number), t = h * 60 + m + mins; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const mins = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+const time12 = total => { const h = Math.floor(total / 60) % 24, m = total % 60; return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const span = total => total < 60 ? `${total} min` : `${Math.floor(total / 60)} h ${total % 60 ? (total % 60) + ' min' : ''}`.trim();
 const ago = ms => { const m = Math.round((Date.now() - ms) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
-const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const BADGE = { cine: '🎬', slow: '🐢', blur: '💨', night: '🌙', lapse: '⏱️' };
+const FILTERS = [['all', 'All ideas'], ['cine', '🎬 Cinematic'], ['slow', '🐢 Slow-mo'], ['blur', '💨 Motion blur'], ['night', '🌙 Night'], ['lapse', '⏱️ Timelapse']];
+
+function lightTimes(city) {
+  const [rise, set] = (LIGHT[city] || LIGHT.Tokyo).map(mins);
+  return { rise, set, goldenStart: set - 50, blueEnd: set + 30 };
+}
+
+// What the light is doing right now (Today tab only)
+function lightNow(L) {
+  const d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+  if (now < L.rise) return `Sunrise at ${time12(L.rise)}`;
+  if (now < L.rise + 50) return `☀️ Soft morning light now, until ${time12(L.rise + 50)}`;
+  if (now < L.goldenStart) return `✨ Golden hour in ${span(L.goldenStart - now)}, at ${time12(L.goldenStart)}`;
+  if (now < L.set) return `✨ Golden hour now. Sunset at ${time12(L.set)}`;
+  if (now < L.blueEnd) return `🌙 Blue hour now, until ${time12(L.blueEnd)}`;
+  return '🌙 After dark: neon, night and slow-shutter shots';
+}
 
 // ---------- Render ----------
 function render() {
@@ -365,89 +405,109 @@ function render() {
 
   const { days, places = [], dayTitles = {} } = itinerary.payload;
   const today = todayIso();
-  if (!selected || !days.some(d => d[0] === selected)) selected = (days.find(d => d[0] === today) || days[0])[0];
+  const todayDay = days.find(d => d[0] === today);
+  if (!selected || !days.some(d => d[0] === selected)) selected = (todayDay || days[0])[0];
 
-  const status = syncError ? `${esc(syncError)} · last synced ${ago(itinerary.syncedAt)}` : `Synced ${ago(itinerary.syncedAt)}`;
+  const status = syncError ? `${esc(syncError)} · synced ${ago(itinerary.syncedAt)}` : `Synced ${ago(itinerary.syncedAt)}`;
+  let body;
+  if (view === 'guide') body = guideView();
+  else if (view === 'today') {
+    const day = todayDay || (today < days[0][0] ? days[0] : days[days.length - 1]);
+    const note = todayDay ? '' : today < days[0][0]
+      ? `<div class="pre">The trip starts ${dateOf(days[0][0]).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. Here’s day one to get you thinking.</div>`
+      : `<div class="pre">The trip is over. Here’s the last day.</div>`;
+    body = note + dayView(day, days.indexOf(day), places, dayTitles, !!todayDay);
+  } else {
+    const day = days.find(d => d[0] === selected);
+    body = `<nav class="days">${days.map(d => dayChip(d, today)).join('')}</nav>` + dayView(day, days.indexOf(day), places, dayTitles, day[0] === today);
+  }
+
   app.innerHTML = `
-    <header>
-      <div class="top">
-        <div><h1>Shot list</h1><div class="status">${status}</div></div>
-        <div class="tabs">
-          <button data-view="shots" class="${view === 'shots' ? 'on' : ''}">Shots</button>
-          <button data-view="guide" class="${view === 'guide' ? 'on' : ''}">Kit guide</button>
-        </div>
-      </div>
-      ${view === 'shots' ? `<nav class="days">${days.map(d => dayChip(d, places, today)).join('')}</nav>` : '<div style="height:10px"></div>'}
-    </header>
-    <main>${view === 'shots' ? dayView(days.find(d => d[0] === selected), days.findIndex(d => d[0] === selected), places, dayTitles) : guideView()}</main>`;
-  if (view === 'shots') document.querySelector('.day.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    <main>
+      <div class="topline"><b>Shot ideas</b><span>${status}</span></div>
+      ${body}
+    </main>
+    <nav class="tabbar">
+      <button data-view="today" class="${view === 'today' ? 'on' : ''}"><span>🎥</span>Today</button>
+      <button data-view="trip" class="${view === 'trip' ? 'on' : ''}"><span>🗾</span>Trip</button>
+      <button data-view="guide" class="${view === 'guide' ? 'on' : ''}"><span>📖</span>Kit guide</button>
+    </nav>`;
+  if (view === 'trip') document.querySelector('.day.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 
-function dayChip(d, places, today) {
-  const date = dateOf(d[0]), c = dayCount(d, places);
+function dayChip(d, today) {
+  const date = dateOf(d[0]);
   const cls = ['day', d[0] === selected ? 'on' : '', d[0] === today ? 'today' : ''].join(' ');
   return `<button class="${cls}" data-day="${d[0]}">
     <small>${date.toLocaleDateString('en-GB', { weekday: 'short' })}</small>
     <b>${date.getDate()}</b>
-    <small>${esc(d[1])}</small>
-    <i><span style="width:${c.all ? (100 * c.got / c.all) : 0}%"></span></i>
+    <small class="city">${esc(d[1])}</small>
   </button>`;
 }
 
-function dayView(day, index, places, dayTitles) {
+function dayView(day, index, places, dayTitles, isToday) {
   const date = dateOf(day[0]);
-  const groups = dayShots(day, places);
-  const c = dayCount(day, places);
-  const [rise, set] = LIGHT[day[1]] || LIGHT.Tokyo;
+  const L = lightTimes(day[1]);
   const title = dayTitles[index] || '';
+  const groups = dayShots(day, places);
   return `
-    <div class="eyebrow">${date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
-    <h2>${esc(day[1])}${title ? ' · ' + esc(title) : ''}</h2>
-    <div class="light">
-      <span>🌅 Sunrise ${rise}</span>
-      <span>✨ Golden ${shift(set, -50)}–${set}</span>
-      <span>🌙 Blue ${shift(set, 5)}–${shift(set, 30)}</span>
+    <div class="hero">
+      <div class="eyebrow">${isToday ? 'Today · ' : ''}${date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+      <h1>${esc(day[1])}</h1>
+      ${title ? `<p class="sub">${esc(title)}</p>` : ''}
+      ${isToday ? `<div class="now">${lightNow(L)}</div>` : ''}
+      <div class="light">
+        <span>🌅 ${time12(L.rise)}</span>
+        <span>✨ Golden ${time12(L.goldenStart)}</span>
+        <span>🌇 Sunset ${time12(L.set)}</span>
+        <span>🌙 Blue until ${time12(L.blueEnd)}</span>
+      </div>
     </div>
-    <div class="progress"><div class="bar"><span style="width:${c.all ? 100 * c.got / c.all : 0}%"></span></div>${c.got} of ${c.all} shots</div>
-    ${groups.length === 1 ? '<div class="empty">Nothing planned for this day yet. Add stops in the planner and they show up here.</div>' : ''}
+    <div class="filters">${FILTERS.map(([k, label]) => `<button data-filter="${k}" class="${filter === k ? 'on' : ''}">${label}</button>`).join('')}</div>
+    ${groups.length === 1 ? '<div class="empty">Nothing planned for this day yet. Stops you add in the planner show up here.</div>' : ''}
     ${groups.map(stopView).join('')}`;
 }
 
 function stopView(g) {
+  const list = filter === 'all' ? g.list : g.list.filter(s => s.custom || s.p === filter);
+  if (!list.length && filter !== 'all') return '';
   const got = g.list.filter(s => state.got[s.key]).length;
-  const closed = state.closed[g.base] ?? (g.list.length > 0 && got === g.list.length);
+  const closed = !!state.closed[g.base];
   return `
     <section class="stop ${closed ? 'closed' : ''}">
       <button class="stophead" data-toggle="${esc(g.base)}">
         <span class="ico">${g.stop.kind === 'broll' ? '🎞️' : ICONS[g.stop.kind]}</span>
-        <span class="name"><b>${esc(g.stop.name)}</b><small>${g.stop.slot}</small></span>
-        <span class="count ${got === g.list.length && got ? 'full' : ''}">${got}/${g.list.length}</span>
-        <span class="chev">▾</span>
+        <span class="name"><b>${esc(g.stop.name)}</b><small>${g.stop.slot} · ${list.length} idea${list.length === 1 ? '' : 's'}</small></span>
+        ${got ? `<span class="count">✓ ${got}</span>` : ''}
+        <span class="chev">▼</span>
       </button>
       <div class="shots">
-        ${g.list.map(shotView).join('')}
-        ${g.hiddenCount ? `<div class="hidden-note">${g.hiddenCount} suggestion${g.hiddenCount > 1 ? 's' : ''} removed · <button data-restore="${esc(g.base)}">bring back</button></div>` : ''}
-        <form class="add" data-add="${esc(g.base)}"><input placeholder="Add your own shot" aria-label="Add your own shot"><button>Add</button></form>
+        ${list.map(shotView).join('')}
+        ${g.hiddenCount && filter === 'all' ? `<div class="hidden-note">${g.hiddenCount} idea${g.hiddenCount > 1 ? 's' : ''} removed · <button data-restore="${esc(g.base)}">bring back</button></div>` : ''}
+        ${filter === 'all' ? `<form class="add" data-add="${esc(g.base)}"><input placeholder="Add your own idea" aria-label="Add your own idea"><button>Add</button></form>` : ''}
       </div>
     </section>`;
 }
 
 function shotView(s) {
   return `
-    <div class="shot ${state.got[s.key] ? 'got' : ''}">
-      <button class="check" data-got="${esc(s.key)}" aria-label="Mark shot done">${CHECK}</button>
-      <button class="body" data-got="${esc(s.key)}">
+    <div class="shot ${state.got[s.key] ? 'done' : ''}">
+      <span class="badge ${s.p || ''}">${s.custom ? '💡' : BADGE[s.p]}</span>
+      <div class="body">
         <b>${esc(s.t)}</b>
         ${s.how ? `<p>${esc(s.how)}</p><div class="tags"><span class="tag lens">${s.lens}</span><span class="tag">${PRESETS[s.p]}</span></div>` : ''}
-      </button>
-      <button class="remove" data-remove="${esc(s.key)}" aria-label="Remove shot">×</button>
+      </div>
+      <div class="side">
+        <button class="got" data-got="${esc(s.key)}" aria-label="Mark as shot">✓</button>
+        <button class="remove" data-remove="${esc(s.key)}" aria-label="Remove idea">×</button>
+      </div>
     </div>`;
 }
 
 function connectView() {
   return `
     <div class="connect">
-      <h2>Connect your itinerary</h2>
+      <h1>Connect your itinerary</h1>
       <p style="color:var(--muted)">Paste the sync secret from the planner’s Sync settings. This app only reads the itinerary.</p>
       <form id="connect"><input id="secret" placeholder="Sync secret" autocomplete="off"><button>Connect</button></form>
       ${syncError ? `<div class="err">${esc(syncError)}</div>` : ''}
@@ -457,7 +517,7 @@ function connectView() {
 function guideView() {
   return `<div class="guide">
     <div class="eyebrow">Osmo Pocket 4P · VND · tripod · claw clamp</div>
-    <h2>Kit guide</h2>
+    <h1>Kit guide</h1>
 
     <h3>The look</h3>
     <div class="card"><ul>
@@ -514,6 +574,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.view) { view = b.dataset.view; render(); scrollTo(0, 0); }
+  else if (b.dataset.filter) { filter = b.dataset.filter; render(); }
   else if (b.dataset.day) { selected = b.dataset.day; render(); scrollTo(0, 0); }
   else if (b.dataset.got) { const k = b.dataset.got; state.got[k] ? delete state.got[k] : state.got[k] = true; save(); render(); }
   else if (b.dataset.toggle) { const sec = b.closest('section'); state.closed[b.dataset.toggle] = !sec.classList.contains('closed'); save(); render(); }
