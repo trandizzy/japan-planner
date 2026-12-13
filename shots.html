@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f6f3ee">
 <title>Shot ideas · Japan</title>
 <style>
-:root{--paper:#f1f5fb;--card:#fff;--ink:#1d3550;--muted:#6a7b91;--line:#e1e9f3;--accent:#d06a8c;--navy:#1f3a5a;--done:#5e9c84;--c1:#1f3a5a;--c2:#6b7fb5;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
+:root{--paper:#f1f5fb;--card:#fff;--ink:#1d3550;--muted:#6a7b91;--line:#e1e9f3;--accent:#d06a8c;--navy:#1f3a5a;--done:#12b886;--c1:#1f3a5a;--c2:#6b7fb5;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;background:radial-gradient(700px 420px at 100% -80px,#fbe1ea 0,transparent 70%),radial-gradient(800px 500px at -10% -60px,#dde3f7 0,transparent 70%),radial-gradient(700px 500px at 50% 115%,#fde9dc 0,transparent 70%),var(--paper);background-attachment:fixed}
 button,input{font:inherit;color:inherit}
@@ -19,7 +19,7 @@ main{max-width:680px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 1
 .tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;display:flex;gap:4px;max-width:440px;margin:auto;padding:6px;border-radius:22px;background:#ffffffd9;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid #ffffff;box-shadow:0 10px 30px #1f3a5a1f}
 .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;border-radius:16px;font-size:11px;font-weight:650;color:var(--muted);transition:.2s}
 .tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tabbar button.on{color:#fff;background:linear-gradient(135deg,#1f3a5a,#4a3f6b);box-shadow:0 6px 16px #1f3a5a40}
+.tabbar button.on{color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 6px 16px color-mix(in srgb,var(--c2) 40%,transparent)}
 
 /* Trip rail: days grouped by city */
 .rail{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
@@ -48,8 +48,22 @@ main{max-width:680px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 1
 .hero .now{margin-top:14px;display:inline-block;font-size:13.5px;font-weight:650;background:#ffffff2e;border:1px solid #ffffff40;border-radius:12px;padding:7px 11px}
 .light{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .light svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.light span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;background:#0f1f3333;border-radius:20px;padding:4px 10px;color:#fff}
+.light span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;background:#ffffff26;border-radius:20px;padding:4px 10px;color:#fff}
 .pre{font-size:13px;color:#4c5375;background:#ffffffb3;border:1px solid #fff;border-radius:14px;padding:10px 14px;margin-bottom:12px}
+
+/* Weather */
+.weather{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;border-radius:16px;background:#ffffff24;border:1px solid #ffffff38}
+.weather svg{flex:none;width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.weather b{display:block;font-size:15px}
+.weather small{font-size:12.5px;color:#ffffffd9}
+.weather .temp{margin-left:auto;text-align:right;font-weight:750;font-size:16px;white-space:nowrap}
+.weather.none{font-size:12.5px;color:#ffffffd9}
+.tip{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;color:#3b4a63;box-shadow:0 1px 2px #1f3a5a0a,0 6px 18px #1f3a5a0f}
+.tip b{color:var(--ink)}
+.tip svg{flex:none;width:20px;height:20px;margin-top:1px;stroke:var(--c1);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.day{position:relative;padding-right:26px!important}
+.day .wx{position:absolute;top:7px;right:8px;width:18px;height:18px;stroke:var(--c1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.day.on .wx{stroke:#fff}
 
 /* Filter chips */
 .filters{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
@@ -57,7 +71,7 @@ main{max-width:680px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 1
 .filters button{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;padding:7px 12px 7px 8px;border-radius:20px;background:#fff;border:1px solid var(--line);color:#3b4163}
 .filters button i{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--f1),var(--f2))}
 .filters button.all{padding-left:12px}
-.filters button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--f1,#1f3a5a),var(--f2,#4a3f6b));box-shadow:0 6px 14px #1f3a5a30}
+.filters button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--f1,var(--c1)),var(--f2,var(--c2)));box-shadow:0 6px 14px #1f3a5a30}
 .filters button.on i{background:#ffffff55}
 
 /* Stops */
@@ -67,7 +81,7 @@ section.stop{background:var(--card);border-radius:22px;margin-bottom:12px;overfl
 .stophead .name{flex:1;min-width:0}
 .stophead .name b{display:block;font-size:16px;font-weight:700;overflow-wrap:anywhere;line-height:1.25}
 .stophead .name small{color:var(--muted);font-size:12px}
-.count{font-size:12px;font-weight:700;color:#3f7a63;background:#e3f1ea;border-radius:20px;padding:2px 8px;white-space:nowrap}
+.count{font-size:12px;font-weight:700;color:#0c8a62;background:#d3f9e8;border-radius:20px;padding:2px 8px;white-space:nowrap}
 .chev{color:#a3a8c3;font-size:12px;transition:transform .2s}
 section.stop.closed .chev{transform:rotate(-90deg)}
 section.stop.closed .shots{display:none}
@@ -325,7 +339,46 @@ async function refresh() {
   try { await pull(); syncError = ''; }
   catch (e) { syncError = navigator.onLine ? e.message : 'Offline'; }
   render();
+  try { await pullWeather(); render(); }
+  catch (e) { console.log('weather', e.message); }
 }
+
+// ---------- Weather (Open-Meteo, free, no key; ~16 days ahead) ----------
+const WEATHER_KEY = 'japan-shots-weather';
+const POINTS = { Tokyo: [35.68, 139.76], Nagano: [36.74, 138.41], Kanazawa: [36.56, 136.66], Kyoto: [35.01, 135.77], Osaka: [34.69, 135.50], Narita: [35.77, 140.32] };
+let weather = JSON.parse(localStorage.getItem(WEATHER_KEY) || 'null'); // {byCity: {city: {date: {code, max, min, rain}}}, fetchedAt}
+
+async function pullWeather() {
+  if (weather && Date.now() - weather.fetchedAt < 36e5) return;
+  const cities = Object.keys(POINTS);
+  const url = 'https://api.open-meteo.com/v1/forecast?timezone=Asia%2FTokyo&forecast_days=16'
+    + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+    + '&latitude=' + cities.map(c => POINTS[c][0]).join(',') + '&longitude=' + cities.map(c => POINTS[c][1]).join(',');
+  const res = await fetch(url);
+  if (!res.ok) throw Error('Weather failed (' + res.status + ')');
+  const list = await res.json();
+  const byCity = {};
+  cities.forEach((c, i) => {
+    const d = list[i].daily;
+    byCity[c] = Object.fromEntries(d.time.map((t, j) => [t, { code: d.weather_code[j], max: d.temperature_2m_max[j], min: d.temperature_2m_min[j], rain: d.precipitation_probability_max[j] }]));
+  });
+  weather = { byCity, fetchedAt: Date.now() };
+  localStorage.setItem(WEATHER_KEY, JSON.stringify(weather));
+}
+
+// WMO weather code → [label, icon, shooting idea]. A wet code with under 30% chance reads as cloudy.
+function sky(code, rain = 100) {
+  if (code >= 51 && rain < 30) code = 3;
+  if (code <= 1) return ['Clear', 'clear', 'Clear skies: save a big wide for golden hour and a city shot for blue hour.'];
+  if (code === 2) return ['Partly cloudy', 'partly', 'Moving clouds make great timelapses. Watch for light breaking through.'];
+  if (code === 3) return ['Overcast', 'cloud', 'Soft, even light: great for faces, food and details. Skip empty skies.'];
+  if (code <= 48) return ['Fog', 'fog', 'Fog adds depth: layer temples and trees and shoot into the haze.'];
+  if (code <= 57) return ['Drizzle', 'rain', 'Wet streets reflect signs. Look for puddle reflections after dark.'];
+  if (code <= 67 || (code >= 80 && code <= 82)) return ['Rain', 'rain', 'Umbrellas, reflections and drops on windows. Keep the Pocket under a hood.'];
+  if (code <= 77 || code === 85 || code === 86) return ['Snow', 'snow', 'Falling snow in slow motion against dark backgrounds. Expose +0.7 to keep it white.'];
+  return ['Storms', 'storm', 'Stay in: window shots, cafés and details. Lightning is a bonus.'];
+}
+const forecast = (city, date) => weather?.byCity[city]?.[date];
 
 // ---------- Itinerary → locations ----------
 const clean = s => s.replace(/^\d{1,2}:\d{2}(\s*[–-]\s*\d{1,2}:\d{2})?\s*/, '').replace(/\s*\((booked|optional|aim[^)]*)\)/ig, '').trim();
@@ -402,12 +455,20 @@ const ICON = {
   sun:   svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   set:   svg('<path d="M4 18h16M7 14a5 5 0 0 1 10 0M12 4v4M9.5 5.5L12 8l2.5-2.5"/>'),
   moon:  svg('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+  clear:  svg('<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>'),
+  partly: svg('<path d="M8 3v1.5M3.6 5.6l1 1M2 10h1.5M12.4 5.6l-1 1"/><path d="M5 10a3 3 0 0 1 5.7-1.3"/><path d="M9 20h8a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 8 13.5 3.3 3.3 0 0 0 9 20z"/>'),
+  cloud:  svg('<path d="M7 19h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 12a3.5 3.5 0 0 0 1 7z"/>'),
+  fog:    svg('<path d="M4 9h16M2.5 13h19M5 17h14M8 21h8M7 5h10"/>'),
+  rain:   svg('<path d="M7 15h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8a3.5 3.5 0 0 0 1 7z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>'),
+  snow:   svg('<path d="M7 15h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8a3.5 3.5 0 0 0 1 7z"/><path d="M8 18.5h.01M12 20.5h.01M16 18.5h.01M10 22h.01M14 22h.01"/>'),
+  storm:  svg('<path d="M7 15h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8a3.5 3.5 0 0 0 1 7z"/><path d="M12 14l-2 4h4l-2 4"/>'),
+  bulb:   svg('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
   guide: svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>')
 };
 // Gradient per shot type and per city
-const TONE = { cine: ['#385976', '#6a8db0'], slow: ['#c25b7f', '#e59ab2'], blur: ['#3f7f8c', '#7db5bb'], night: ['#1f2c4a', '#4d5d8c'], lapse: ['#c4874a', '#e8b67f'], idea: ['#5e9c84', '#94c3ae'] };
-// Dusk gradients: navy into each city's own evening colour
-const CITY = { Tokyo: ['#1f3a5a', '#6b7fb5'], Nagano: ['#21456a', '#78a9c9'], Kanazawa: ['#33365e', '#d38f7a'], Kyoto: ['#3f3358', '#d06a8c'], Osaka: ['#2a3a66', '#ad7fb0'], Narita: ['#1f3a5a', '#86a3c2'] };
+const TONE = { cine: ['#2457a6', '#4f9be8'], slow: ['#d6336c', '#f783ac'], blur: ['#0b8a8f', '#36c5d6'], night: ['#24206b', '#6366f1'], lapse: ['#e8590c', '#fcb831'], idea: ['#1f9d6b', '#5fd68f'] };
+// One vivid gradient per city: Tokyo neon dusk, Nagano snow, Kanazawa gold leaf, Kyoto torii, Osaka neon, Narita sky
+const CITY = { Tokyo: ['#1d3fa8', '#e0457b'], Nagano: ['#1565d8', '#2ad0e6'], Kanazawa: ['#8a2be2', '#f6a821'], Kyoto: ['#c8102e', '#ff8a3d'], Osaka: ['#4b2bd6', '#ff4fa3'], Narita: ['#0d5fa8', '#3cc8f0'] };
 const tone = ([a, b], p = 'c') => `--${p}1:${a};--${p}2:${b}`;
 const cityTone = city => tone(CITY[city] || CITY.Tokyo);
 const FILTERS = [['all', 'All ideas'], ['cine', 'Cinematic'], ['slow', 'Slow-mo'], ['blur', 'Motion blur'], ['night', 'Night'], ['lapse', 'Timelapse']];
@@ -455,8 +516,9 @@ function render() {
     body = tripRail(days, dayTitles, places, today) + dayView(day, days.indexOf(day), places, dayTitles, day[0] === today);
   }
 
+  app.setAttribute('style', cityTone(toneCity));
   app.innerHTML = `
-    <main style="${cityTone(toneCity)}">
+    <main>
       <div class="topline"><b>Shot ideas</b><span>${status}</span></div>
       ${body}
     </main>
@@ -486,7 +548,8 @@ function tripRail(days, dayTitles, places, today) {
       <div class="grouphead"><b>${esc(g.city)}</b><span>${dm(first)}${n > 1 ? ' – ' + dm(last) : ''} · ${n} day${n > 1 ? 's' : ''}</span></div>
       <div class="citydays">${g.items.map(([d, i]) => {
         const cls = ['day', d[0] === selected ? 'on' : '', d[0] === today ? 'today' : ''].join(' ');
-        return `<button class="${cls}" data-day="${d[0]}"><b>${dateOf(d[0]).getDate()}</b><span>${esc(dayLabel(d, i, dayTitles, places))}</span></button>`;
+        const f = forecast(d[1], d[0]);
+        return `<button class="${cls}" data-day="${d[0]}">${f ? ICON[sky(f.code, f.rain)[1]].replace('<svg', '<svg class="wx"') : ''}<b>${dateOf(d[0]).getDate()}</b><span>${esc(dayLabel(d, i, dayTitles, places))}</span></button>`;
       }).join('')}</div>
     </div>`;
   }).join('')}</nav>`;
@@ -510,6 +573,7 @@ function dayView(day, index, places, dayTitles, isToday) {
       <h1>${esc(day[1])}</h1>
       ${title ? `<p class="sub">${esc(title)}</p>` : ''}
       ${isToday ? `<div class="now">${lightNow(L)}</div>` : ''}
+      ${weatherRow(day)}
       <div class="light">
         <span>${ICON.rise}${time12(L.rise)}</span>
         <span>${ICON.sun}Golden ${time12(L.goldenStart)}</span>
@@ -517,9 +581,17 @@ function dayView(day, index, places, dayTitles, isToday) {
         <span>${ICON.moon}Blue until ${time12(L.blueEnd)}</span>
       </div>
     </div>
+    ${forecast(day[1], day[0]) ? `<div class="tip">${ICON.bulb}<div><b>Weather idea.</b> ${sky(forecast(day[1], day[0]).code, forecast(day[1], day[0]).rain)[2]}</div></div>` : ''}
     <div class="filters">${FILTERS.map(([k, label]) => `<button data-filter="${k}" class="${k === 'all' ? 'all' : ''} ${filter === k ? 'on' : ''}" style="${k === 'all' ? '' : tone(TONE[k], 'f')}">${k === 'all' ? '' : '<i></i>'}${label}</button>`).join('')}</div>
     ${groups.length === 1 ? '<div class="empty">Nothing planned for this day yet. Stops you add in the planner show up here.</div>' : ''}
     ${groups.map(stopView).join('')}`;
+}
+
+function weatherRow(day) {
+  const f = forecast(day[1], day[0]);
+  if (!f) return day[0] > todayIso() ? '<div class="weather none">Forecast shows up about two weeks before the day.</div>' : '';
+  const [label, icon] = sky(f.code, f.rain);
+  return `<div class="weather">${ICON[icon]}<div><b>${label}</b><small>${f.rain}% chance of ${icon === 'snow' ? 'snow' : 'rain'}</small></div><div class="temp">${Math.round(f.max)}° / ${Math.round(f.min)}°</div></div>`;
 }
 
 function stopView(g) {
